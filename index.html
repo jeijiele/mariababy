@@ -4,55 +4,111 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>uma perguntinha...</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Georgia,serif;
-  background:#fff0f5;
-  color:#8b435d;
-  text-align:center;
-  overflow-x:hidden;
+* {
+  box-sizing: border-box;
 }
-section{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:30px 22px;
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #faf6ff;
+  color: #4b285f;
+  text-align: center;
+  overflow-x: hidden;
 }
-h1,h2{font-weight:normal}
-h1{font-size:clamp(2rem,7vw,3.2rem)}
-p{font-size:1.35rem;line-height:1.8;max-width:650px}
-.heart{font-size:5rem;animation:pulse 1.4s infinite}
-@keyframes pulse{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.15)}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 22px;
 }
-button{
-  border:0;
-  border-radius:30px;
-  padding:15px 35px;
-  font-size:1.2rem;
-  cursor:pointer;
-  margin:12px;
+
+h1, h2 {
+  font-weight: normal;
 }
-#sim{background:#e98aaa;color:white}
-#nao{background:white;color:#b66b85}
-#final{display:none;background:#ffe0eb}
-#final h1{color:#d65c87}
-.heart-bg{
-  position:fixed;
-  bottom:-30px;
-  animation:subir 6s linear forwards;
-  pointer-events:none;
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  color: #75429a;
 }
-@keyframes subir{
-  to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+
+p {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.heart {
+  font-size: 4.5rem;
+  color: #a77bd0;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 15px 35px;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin: 12px;
+}
+
+#sim {
+  background: #a77bd0;
+  color: white;
+}
+
+#nao {
+  background: #ffffff;
+  color: #75429a;
+  border: 2px solid #c5a3e5;
+}
+
+#final {
+  display: none;
+  background: #f0e5fb;
+}
+
+#final h1 {
+  color: #75429a;
+}
+
+.heart-bg {
+  position: fixed;
+  bottom: -30px;
+  color: #b58cda;
+  animation: subir 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+section:nth-child(even) {
+  background: #f1e8fb;
 }
 </style>
 </head>
+
 <body>
 
 <section>
@@ -93,10 +149,13 @@ button{
   <p>
     alinhamento milenar, você não acha?
   </p>
+
   <p>
     e agora eu só queria saber uma coisinha…
   </p>
-  <h1>você quer muito ficar comigo?</h1>
+
+  <h1>quer mesmo ficar comigo?</h1>
+
   <div>
     <button id="sim" onclick="aceitou()">sim! ♡</button>
     <button id="nao" onclick="fugir()">não</button>
@@ -104,51 +163,81 @@ button{
 </section>
 
 <section id="final">
-  <div class="heart">💗</div>
-  <h1>sabia que você ia dizer sim!</h1>
+  <div class="heart">♡</div>
+
+  <h1>obrigada por me escolher. ♡</h1>
+
+  <p>
+    obrigada por me fazer sentir escolhida, por me acolher
+    e por fazer tudo parecer um pouquinho mais bonito.
+  </p>
+
+  <p>
+    e me perdoa por todas as minhas neuras, minhas maluquices
+    e por às vezes pensar demais em coisas que nem precisavam
+    ser tão complicadas.
+  </p>
+
+  <p>
+    mas, se tem um lugar onde eu prefiro ser doida,
+    é perto de você. porque, de alguma forma,
+    até as minhas partes mais bagunçadas parecem ficar
+    mais leves quando estão com você.
+  </p>
+
   <p>
     ainda bem que foi você.
-    gosto muito de nós duas
-    e de tudo que a gente ainda pode viver juntinhas. ♡
+    e que bom que a gente se escolheu. ♡
   </p>
 </section>
 
 <script>
-let tentativas=0;
-const frases=[
+let tentativas = 0;
+
+const frases = [
   "não",
   "tem certeza?",
-  "pensa bem... 🥺",
+  "pensa bem... ♡",
   "olha que eu fico triste",
   "última chance!",
   "esse botão não funciona muito bem ♡"
 ];
 
-function fugir(){
+function fugir() {
   tentativas++;
-  const botao=document.getElementById("nao");
-  botao.innerText=frases[Math.min(tentativas,frases.length-1)];
-  botao.style.transform=
-    "translate("+((Math.random()*240)-120)+"px,"+
-    ((Math.random()*160)-80)+"px)";
+
+  const botao = document.getElementById("nao");
+
+  botao.innerText = frases[Math.min(tentativas, frases.length - 1)];
+
+  botao.style.transform =
+    "translate(" + ((Math.random() * 240) - 120) + "px," +
+    ((Math.random() * 160) - 80) + "px)";
 }
 
-function aceitou(){
-  document.getElementById("final").style.display="flex";
-  document.getElementById("final").scrollIntoView({behavior:"smooth"});
-  for(let i=0;i<35;i++){
-    setTimeout(criarCoracao,i*100);
+function aceitou() {
+  document.getElementById("final").style.display = "flex";
+
+  document.getElementById("final").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  for (let i = 0; i < 35; i++) {
+    setTimeout(criarCoracao, i * 100);
   }
 }
 
-function criarCoracao(){
-  const h=document.createElement("div");
-  h.className="heart-bg";
-  h.innerText=["♡","💗","💕","💖"][Math.floor(Math.random()*4)];
-  h.style.left=Math.random()*100+"vw";
-  h.style.fontSize=(20+Math.random()*30)+"px";
+function criarCoracao() {
+  const h = document.createElement("div");
+
+  h.className = "heart-bg";
+  h.innerText = "♡";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (20 + Math.random() * 30) + "px";
+
   document.body.appendChild(h);
-  setTimeout(()=>h.remove(),6000);
+
+  setTimeout(() => h.remove(), 6000);
 }
 </script>
 
